@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار التخصص</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<h2>BTEC</h2>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="fields.html">التخصصات</a></li>
+</ul>
+</nav>
+
+<section class="special-page">
+
+<h1>🧠 اختبار تحليل الشخصية</h1>
+
+<p class="intro">
+جاوب على الأسئلة عشان نحدد التخصص المناسب لك 👇
+</p>
+
+<div class="quiz-box">
+
+<h2 id="question"></h2>
+
+<div class="answers">
+<button onclick="answer(0)" id="a0"></button>
+<button onclick="answer(1)" id="a1"></button>
+<button onclick="answer(2)" id="a2"></button>
+<button onclick="answer(3)" id="a3"></button>
+</div>
+
+</div>
+
+<div id="result" class="result-box"></div>
+
+</section>
+
+<audio id="sound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+
+let q = [
+{
+question: "شو تحب تعمل بوقت الفراغ؟",
+answers: ["ألعب على الكمبيوتر", "أرسم أو أصمم", "أساعد الناس", "ألعب رياضة"],
+types: ["it","art","health","sport"]
+},
+{
+question: "أي مادة تحب أكثر؟",
+answers: ["الحاسوب", "الفنون", "الأحياء", "الرياضة"],
+types: ["it","art","health","sport"]
+},
+{
+question: "شو أسلوبك بالحياة؟",
+answers: ["تحليل وتفكير", "إبداع", "اهتمام بالناس", "حركة ونشاط"],
+types: ["it","media","health","sport"]
+},
+{
+question: "وين بتشوف نفسك؟",
+answers: ["شركة تقنية", "استوديو", "مستشفى", "نادي"],
+types: ["it","art","health","sport"]
+}
+];
+
+let scores = {
+it:0, art:0, health:0, sport:0, media:0
+};
+
+let index = 0;
+
+function loadQ() {
+document.getElementById("question").innerText = q[index].question;
+
+for (let i=0;i<4;i++){
+document.getElementById("a"+i).innerText = q[index].answers[i];
+}
+}
+
+function answer(i){
+
+document.getElementById("sound").play();
+
+let type = q[index].types[i];
+scores[type]++;
+
+index++;
+
+if(index < q.length){
+loadQ();
+} else {
+showResult();
+}
+}
+
+function showResult(){
+
+let best = Object.keys(scores).reduce((a,b)=> scores[a]>scores[b]?a:b);
+
+let result = "";
+
+if(best==="it"){
+result = `<h2>💻 شخصيتك تقنية</h2><p>أنت تحب التحليل والعمل على الكمبيوتر.</p><a href="it.html">ادخل التخصص</a>`;
+}
+
+if(best==="art"){
+result = `<h2>🎨 شخصيتك إبداعية</h2><p>تحب التصميم والإبداع.</p><a href="arts.html">ادخل التخصص</a>`;
+}
+
+if(best==="health"){
+result = `<h2>🏥 شخصيتك إنسانية</h2><p>تحب مساعدة الناس.</p><a href="health.html">ادخل التخصص</a>`;
+}
+
+if(best==="sport"){
+result = `<h2>⚽ شخصيتك حركية</h2><p>تحب النشاط والرياضة.</p><a href="sports.html">ادخل التخصص</a>`;
+}
+
+document.querySelector(".quiz-box").style.display="none";
+document.getElementById("result").innerHTML = result;
+}
+
+loadQ();
+
+</script>
+
+</body>
+</html>

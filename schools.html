@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدارس BTEC - لواء ناعور</title>
+
+<style>
+body {
+    font-family: "Cairo", sans-serif;
+    direction: rtl;
+    margin: 0;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+.header {
+    text-align: center;
+    padding: 25px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.back-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(45deg,#00c6ff,#0072ff);
+    padding: 10px 18px;
+    border-radius: 25px;
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+.schools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg,#00c6ff,#0072ff);
+}
+
+.card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 10px;
+    text-align: center;
+}
+
+/* 🔥 Popup */
+.details {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.details-content {
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    padding: 20px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    animation: fadeIn 0.4s;
+}
+
+.details-content img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.map-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background: linear-gradient(45deg,#00c6ff,#0072ff);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+.close-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: scale(0.8);}
+    to {opacity:1; transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🎓 مدارس BTEC - لواء ناعور</div>
+<a href="index.html" class="back-btn">⬅ رجوع</a>
+
+<div class="container">
+<div class="schools">
+
+<div class="card" onclick="openDetails('s1')">
+<img src="images2/مدرسة خولة.jpg">
+<h3>خولة بنت الأزور الثانوية للبنات</h3>
+</div>
+
+<div class="card" onclick="openDetails('s2')">
+<img src="images2/مدرسة حسبان.jpg">
+<h3>حسبان الثانوية الشاملة للبنين</h3>
+</div>
+
+<div class="card" onclick="openDetails('s3')">
+<img src="images2/مدرسة ام بساتين للبنات.jpg">
+<h3>أم البساتين الثانوية للبنات</h3>
+</div>
+
+<div class="card" onclick="openDetails('s4')">
+<img src="images2/مدرسة اميرة ثروت للبنات.jpg">
+<h3>الأميرة ثروت الثانوية للبنات</h3>
+</div>
+
+<div class="card" onclick="openDetails('s5')">
+<img src="images2/مدرسة زهرة المدائن.jpg">
+<h3>زهرة المدائن الأساسية المختلطة</h3>
+</div>
+
+<div class="card" onclick="openDetails('s6')">
+<img src="images2/ام بساتين للبنين.jpg">
+<h3>أم البساتين الثانوية للبنين</h3>
+</div>
+
+<div class="card" onclick="openDetails('s7')">
+<img src="images2/مدرسة البنيات.jpg">
+<h3>البنيات الثانوية الشاملة للبنات</h3>
+</div>
+
+<div class="card" onclick="openDetails('s8')">
+<img src="images2/مدرسة طلحة بن عبيد الله.jpg">
+<h3>طلحة بن عبيد الله الثانوية للبنين</h3>
+</div>
+
+<div class="card" onclick="openDetails('s9')">
+<img src="images2/مدرسة منشية.jpg">
+<h3>منشية حسبان الثانوية الشاملة المختلطة</h3>
+</div>
+
+</div>
+</div>
+
+<!-- Popup -->
+<div class="details" id="detailsBox">
+<div class="details-content" id="detailsContent"></div>
+</div>
+
+<script>
+function openDetails(s){
+
+let c="";
+
+if(s==="s1"){
+c=`<img src="images2/مدرسة خولة.jpg">
+<h2>خولة بنت الأزور الثانوية للبنات</h2>
+<p>تخصص تكنولوجيا المعلومات + تخصص الأعمال</p>
+<a href="https://maps.app.goo.gl/jAjzWd78eVv9wSpu8" target="_blank" class="map-btn">عرض الموقع 📍</a>
+<button class="close-btn" onclick="closeDetails()">إغلاق</button>`;
+}
+
+if(s==="s2"){
+c=`<img src="images2/مدرسة حسبان.jpg">
+<h2>حسبان الثانوية الشاملة للبنين</h2>
+<p>تخصص الهندسة</p>
+<a href="https://maps.app.goo.gl/k63W6CKB62k4pr4T8" target="_blank" class="map-btn">عرض الموقع 📍</a>
+<button class="close-btn" onclick="closeDetails()">إغلاق</button>`;
+}
+
+if(s==="s3"){
+c=`<img src="images2/مدرسة ام بساتين للبنات.jpg">
+<h2>أم البساتين الثانوية للبنات</h2>
+<p>تخصص تكنولوجيا المعلومات</p>
+<a href="#" target="_blank" class="map-btn">عرض الموقع 📍</a>
+<button class="close-btn" onclick="closeDetails()">إغلاق</button>`;
+}
+
+if(s==="s4"){
+c=`<img src="images2/مدرسة اميرة ثروت للبنات.jpg">
+<h2>الأميرة ثروت الثانوية للبنات</h2>
+<p>تخصص الشعر والتجميل</p>
+<a href="#" target="_blank" class="map-btn">عرض الموقع 📍</a>
+<button class="close-btn" onclick="closeDetails()">إغلاق</button>`;
+}
+
+if(s==="s5"){
+c=`<img src="images2/مدرسة زهرة المدائن.jpg">
+<h2>زهرة المدائن الأساسية المختلطة</h2>
+<p>تخصص تكنولوجيا المعلومات</p>
+<a href="#" target="_blank" class="map-btn">عرض الموقع 📍</a>
+<button class="close-btn" onclick="closeDetails()">إغلاق</button>`;
+}
+
+if(s==="s6"){
+c=`<img src="images2/ام بساتين للبنين.jpg">
+<h2>أم البساتين الثانوية للبنين</h2>
+<p>تخصص تكنولوجيا المعلومات + الأعمال</p>
+<a href="#" target="_blank" class="map-btn">عرض الموقع 📍</a>
+<button class="close-btn" onclick="closeDetails()">إغلاق</button>`;
+}
+
+if(s==="s7"){
+c=`<img src="images2/مدرسة البنيات.jpg">
+<h2>البنيات الثانوية الشاملة للبنات</h2>
+<p>تخصص تكنولوجيا المعلومات</p>
+<a href="#" target="_blank" class="map-btn">عرض الموقع 📍</a>
+<button class="close-btn" onclick="closeDetails()">إغلاق</button>`;
+}
+
+if(s==="s8"){
+c=`<img src="images2/مدرسة طلحة بن عبيد الله.jpg">
+<h2>طلحة بن عبيد الله الثانوية للبنين</h2>
+<p>تخصص تكنولوجيا المعلومات + الأعمال</p>
+<a href="#" target="_blank" class="map-btn">عرض الموقع 📍</a>
+<button class="close-btn" onclick="closeDetails()">إغلاق</button>`;
+}
+
+if(s==="s9"){
+c=`<img src="images2/مدرسة منشية.jpg">
+<h2>منشية حسبان الثانوية الشاملة المختلطة</h2>
+<p>تكنولوجيا المعلومات + الأعمال + التجميل</p>
+<a href="#" target="_blank" class="map-btn">عرض الموقع 📍</a>
+<button class="close-btn" onclick="closeDetails()">إغلاق</button>`;
+}
+
+document.getElementById("detailsContent").innerHTML=c;
+document.getElementById("detailsBox").style.display="flex";
+}
+
+function closeDetails(){
+document.getElementById("detailsBox").style.display="none";
+}
+</script>
+
+</body>
+</html>

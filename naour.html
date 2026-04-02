@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>نظام BTEC</title>
+
+<style>
+body {
+    font-family: Tahoma;
+    direction: rtl;
+    margin: 0;
+}
+
+/* 🔙 زر الرجوع */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    color: #0d47a1;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 10;
+}
+
+/* 🔥 قسم النص + الصورة */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 20px;
+    background: #2c5aa0;
+    color: white;
+    flex-wrap: wrap;
+}
+
+/* النص */
+.hero-text {
+    flex: 1;
+    max-width: 600px;
+    line-height: 2;
+    font-size: 18px;
+}
+
+/* صورة المديرة */
+.hero-img img {
+    width: 280px;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+/* باقي الصفحة */
+.container {
+    width: 90%;
+    margin: auto;
+    padding: 40px 0;
+    background: #f4f7fb;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+    border-right: 5px solid #2196f3;
+}
+
+/* الصور */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* 📱 موبايل */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-img img {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .hero-text {
+        font-size: 16px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔙 زر الرجوع -->
+<a href="index.html" class="back-btn">⬅ رجوع</a>
+
+<!-- 🔥 القسم الرئيسي -->
+<div class="hero">
+
+    <div class="hero-text">
+        يُعد تطبيق نظام BTEC في لواء ناعور خطوة متقدمة نحو تطوير منظومة التعليم المهني في الأردن، حيث يهدف إلى بناء جيل يمتلك مهارات عملية وتقنية قادرة على مواكبة متطلبات سوق العمل الحديث، والانتقال من التعليم التقليدي إلى التعلم القائم على التطبيق والابتكار.<br><br>
+
+        وفي هذا الإطار، تلعب مديرة التربية والتعليم في لواء ناعور
+        <b>الدكتورة هيفاء الخريشا</b>
+        دورًا محوريًا في دعم وتطوير هذا المسار التعليمي، من خلال المتابعة الميدانية المستمرة لسير العملية التعليمية داخل المدارس.<br><br>
+
+        كما يتم تنفيذ زيارات إشرافية للاطلاع على تطبيق النظام داخل الصفوف والمشاغل المهنية، والتأكد من جاهزية البيئة التعليمية، إضافة إلى التفاعل مع الطلبة وتشجيعهم على تطوير مهاراتهم العملية.
+    </div>
+
+    <div class="hero-img">
+        <img src="./images/images9.jpeg" alt="مديرة اللواء">
+    </div>
+
+</div>
+
+<div class="container">
+
+<div class="section">
+<h2>📸 صور من داخل الصفوف</h2>
+
+<div class="gallery">
+<img src="./images/images1.jpeg">
+<img src="./images/images2.jpeg">
+<img src="./images/images3.jpeg">
+<img src="./images/images4.jpeg">
+<img src="./images/images5.jpeg">
+<img src="./images/images6.jpeg">
+<img src="./images/images7.jpg">
+<img src="./images/images8.jpg">
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

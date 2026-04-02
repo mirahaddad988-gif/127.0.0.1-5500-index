@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المقارنة</title>
+<link rel="stylesheet" href="style.css">
+<script src="javascript/script.js"></script>
+</head>
+
+<body>
+
+<nav>
+<h2>BTEC</h2>
+<ul>
+        <li><a href="about.html" class="nav-btn">عن BTEC</a></li>
+        <li><a href="fields.html" class="nav-btn">التخصصات</a></li>
+        <a href="index.html" class="nav-btn active">الرئيسية</a>
+</ul>
+</nav>
+
+<section class="special-page">
+
+<h1>⚖️ مقارنة بين BTEC والتوجيهي</h1>
+
+<p class="intro">
+</p>
+
+<div class="compare-container">
+
+<!-- BTEC -->
+<div class="compare-box btec" onclick="choosePath('btec')">
+<h2>🎓 BTEC</h2>
+<ul>
+<li>تعليم عملي</li>
+<li>مشاريع بدل امتحانات</li>
+<li>مهارات لسوق العمل</li>
+<li>ضغط أقل</li>
+<li>إبداع وتطبيق</li>
+</ul>
+</div>
+
+<!-- التوجيهي -->
+<div class="compare-box tawjihi" onclick="choosePath('tawjihi')">
+<h2>📚 التوجيهي</h2>
+<ul>
+<li>تعليم نظري</li>
+<li>امتحانات نهائية</li>
+<li>حفظ ودراسة</li>
+<li>ضغط عالي</li>
+<li>مناسب للجامعة</li>
+</ul>
+</div>
+
+</div>
+<div id="resultBox" class="result-box">
+
+</div>
+
+</section>
+
+</body>
+</html>
